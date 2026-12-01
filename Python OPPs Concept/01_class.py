@@ -70,3 +70,51 @@ class Course:
 
 c1 = Course("AIML", "4 Years")
 c1.showinfo()
+
+
+#Q5) Creating an Object
+# Create a Course class and display details of two courses.
+
+class Course:
+
+    def __init__(self, course_name, duration):
+        self.course_name = course_name
+        self.duration = duration
+
+    def course_details(self):
+        print("Course Name:", self.course_name)
+        print("Duration:", self.duration, "Years")
+
+
+my_course = Course("IT", 4)
+my_course2 = Course("BE", 5)
+
+print("----- First Course -----")
+my_course.course_details()
+
+print("\n----- Second Course -----")
+my_course2.course_details()
+
+
+#Q6) Bank Code
+
+class Bank:
+    def __init__(self,ac_no,amt):
+        self.ac_no = ac_no
+        self.bal = bal
+
+    def deposit(self,amount):
+        self.bal += amount
+        print("Balance =", self.bal)
+
+    def get_balance(self):
+        print("Balance =", self.bal)
+
+#i/p - ac no, balance
+ac_no = 1000
+bal = 2000
+amount = 3000
+
+b1 = Bank(ac_no,bal)
+b1.deposit(amount)
+
