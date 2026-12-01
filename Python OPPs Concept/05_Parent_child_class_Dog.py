@@ -1,27 +1,26 @@
-# Create Animal as parent class and Dog as child class using inheritance.
-
-class Animal:     #parent class
-
-    def __init__(self, name, legs):
+# Create a class Animal with attributes name and legs. Create a class Dog which inherits from Animal and has methods to display the name and number of legs of the dog.
+class Animal:
+    def __init__(self,name,legs):
         self.name = name
         self.legs = legs
 
-    def show(self):
-        print("Animal Name:", self.name)
-        print("Number of Legs:", self.legs)
+    def getName(self):
+        pass
+
+    def getLegs(self):
+        pass
+
+class Dog(Animal):
+    def getName(self):
+        print("Name of Animal is:",self.name)
+
+    def getLegs(self):
+        print("Legs:",self.legs)
 
 
-class Dog(Animal): #child class
-
-    def display(self):
-        print("Dog Breed:", "Labrador")
-        print("Sound:", "Barks")
+a1 = Dog("Dog",4)
 
 
-# Create object
-d1 = Dog("Tommy", 4)
-
-d1.show()
-d1.display()
-
+a1.getName()
+a1.getLegs()
 
