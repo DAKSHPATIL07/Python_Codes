@@ -18,13 +18,13 @@ d4 = Dog("Max", "Golden Retriever")
 d5 = Dog("Sheru", "Bulldog")
 
 d1.showinfo()
-print("-------------")
+print("")
 d2.showinfo()
-print("-------------")
+print("")
 d3.showinfo()
-print("-------------")
+print("")
 d4.showinfo()
-print("-------------")
+print("")
 d5.showinfo()
 
 # Q2) Create a Car class and display car details.
@@ -53,6 +53,6 @@ c2 = Car("Thar", "Mahindra", "Black", 2022)
 
 c1.showinfo()
 
-print("-------------")
+print("")
 
 c2.showinfo()
