@@ -23,3 +23,4 @@ c1 = Circle(radius)
 
 c1.area()
 c1.diameter()
+
