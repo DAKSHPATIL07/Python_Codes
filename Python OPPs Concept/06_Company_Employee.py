@@ -17,4 +17,3 @@ emp = Employee("Soul", "JP Morgan")
 emp.info()
 
 
-
