@@ -29,10 +29,11 @@ for key, value in products.items():
     print("Price:", value)
     print("Quantity:", quantity)
     print("Amount:", amount)
-    print("--------------------")
+    print("")
 
 # Display the final bill amount
 print("Total Bill:", total)
+
 
 
 
