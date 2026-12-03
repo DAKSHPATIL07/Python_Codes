@@ -7,8 +7,8 @@ try:
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password=os.getenv("MYSQL_PASSWORD", ""),
-        database="employeedb"
+        password="your_mysql_password",
+        database="EmployeeDB"
     )
 
     if connection.is_connected():
@@ -34,4 +34,3 @@ finally:
     if 'connection' in locals() and connection.is_connected():
         connection.close()
         print("Database Connection Closed!")
-

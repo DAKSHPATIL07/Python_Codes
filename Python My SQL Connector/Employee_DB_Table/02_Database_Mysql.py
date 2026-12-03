@@ -8,7 +8,7 @@ try:
     connection = mysql.connector.connect(
         host="localhost",
         user="root",
-        password=os.getenv("MYSQL_PASSWORD", ""),
+        password="your_mysql_password",
         database="employeedb"
     )
 
@@ -16,7 +16,6 @@ try:
 
     # Create cursor to execute SQL queries
     cursor = connection.cursor()
-
     # Fetch all table names from database
     cursor.execute("SHOW TABLES")
     tables = cursor.fetchall()
@@ -62,3 +61,4 @@ finally:
     if 'connection' in locals() and connection.is_connected():
         connection.close()
         print("\nDatabase Connection Closed!")
+
