@@ -1,0 +1,2 @@
+# python -m uvicorn main:app --reload    - run command
+# pip install fastapi uvicorn -run command
