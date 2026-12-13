@@ -1,0 +1,18 @@
+# 1) To Create a Virtual Environment
+# python -m venv venv
+
+# 2) To Activate the Virtual Environment
+# .\venv\Scripts\activate.bat
+
+
+fastapi
+uvicorn
+sqlalchemy==2.0.48
+pymysql
+pydantic
+
+# Command run at last to create app and database and all the tables
+# 1) python -c "import schemas; print(schemas.__file__); print(hasattr(schemas, 'EmployeeResponse'))"
+# 2) python -c "import main; print(hasattr(main, 'app'))"
+# 3) python -m uvicorn main:app --reload
+
