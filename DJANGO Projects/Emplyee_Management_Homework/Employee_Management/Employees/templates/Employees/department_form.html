@@ -1,0 +1,15 @@
+{% extends "Employees/base.html" %}
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} Department{% endblock %}
+{% block content %}
+<div class="card shadow-sm"><div class="card-header"><h2 class="h4 mb-0">{% if object %}Edit Department{% else %}Add Department{% endif %}</h2></div>
+<div class="card-body">
+<form method="post" novalidate>{% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label" for="{{ form.dept_name.id_for_label }}">Department Name</label>
+        {{ form.dept_name }}
+        {% for error in form.dept_name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-outline-secondary" href="{% url 'department_list' %}">Cancel</a>
+</form></div></div>
+{% endblock %}

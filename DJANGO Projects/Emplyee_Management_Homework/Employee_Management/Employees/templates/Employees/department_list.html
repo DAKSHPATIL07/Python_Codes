@@ -1,0 +1,26 @@
+{% extends "Employees/base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Departments</h2>
+    <a class="btn btn-primary" href="{% url 'department_add' %}">Add Department</a>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+<table class="table table-striped mb-0">
+    <thead class="table-dark"><tr><th>Department</th><th>Employees</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for department in departments %}
+        <tr>
+            <td>{{ department.dept_name }}</td>
+            <td>{{ department.employees.count }}</td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'department_edit' department.pk %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'department_delete' department.pk %}">Delete</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3" class="text-center py-4">No departments found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table></div></div>
+{% endblock %}

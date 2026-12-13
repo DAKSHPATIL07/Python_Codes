@@ -1,0 +1,18 @@
+{% extends "Employees/base.html" %}
+{% block title %}Employee Details{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header"><h2 class="h4 mb-0">Employee Details</h2></div>
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt><dd class="col-sm-9">{{ employee.emp_name }}</dd>
+            <dt class="col-sm-3">Salary</dt><dd class="col-sm-9">{{ employee.emp_salary }}</dd>
+            <dt class="col-sm-3">Experience</dt><dd class="col-sm-9">{{ employee.emp_experience }} year(s)</dd>
+            <dt class="col-sm-3">Department</dt><dd class="col-sm-9">{{ employee.department }}</dd>
+        </dl>
+        <a class="btn btn-primary" href="{% url 'employee_edit' employee.pk %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'employee_delete' employee.pk %}">Delete</a>
+        <a class="btn btn-outline-secondary" href="{% url 'employee_list' %}">Back</a>
+    </div>
+</div>
+{% endblock %}
