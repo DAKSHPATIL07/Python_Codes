@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage employee records in one place.">
+    <title>Employee Management Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/script.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#" aria-label="ElevateHR dashboard">
+                <span class="brand-mark">E</span>
+                <span class="brand-copy">
+                    <strong>Elevate<span>HR</span></strong>
+                    <small>Employee workspace</small>
+                </span>
+            </a>
+
+            <p class="nav-label">WORKSPACE</p>
+            <nav class="navigation" aria-label="Main navigation">
+                <a class="nav-link active" href="#dashboard">
+                    <span aria-hidden="true">▦</span> Dashboard
+                </a>
+                <a class="nav-link" href="#employees">
+                    <span aria-hidden="true">♙</span> Employees
+                </a>
+                <a class="nav-link" href="#employeeFormSection">
+                    <span aria-hidden="true">＋</span> Add employee
+                </a>
+            </nav>
+
+            <div class="sidebar-note">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Employee workspace</span>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">WORKSPACE / DASHBOARD</p>
+                    <h1>Employee dashboard</h1>
+                    <p class="muted">Manage your people and employee records.</p>
+                </div>
+                <a class="button button-primary topbar-action" href="#employeeFormSection">
+                    <span aria-hidden="true">＋</span> Add employee
+                </a>
+            </header>
+
+            <div class="page-content">
+                <section class="welcome-panel" aria-labelledby="welcomeTitle">
+                    <div>
+                        <p class="eyebrow">EMPLOYEE MANAGEMENT</p>
+                        <h2 id="welcomeTitle">Your team, at a glance.</h2>
+                        <p>Keep employee details organized and up to date.</p>
+                    </div>
+                    <div class="welcome-mark" aria-hidden="true">HR</div>
+                </section>
+
+                <section class="stats-grid" aria-label="Dashboard summary">
+                    <article class="stat-card">
+                        <div class="stat-icon blue" aria-hidden="true">♙</div>
+                        <div>
+                            <p class="stat-label">Total employees</p>
+                            <p class="stat-value" id="totalEmployees">—</p>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon green" aria-hidden="true">✓</div>
+                        <div>
+                            <p class="stat-label">API status</p>
+                            <p class="stat-value status-value" id="apiStatus">Checking…</p>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon purple" aria-hidden="true">▤</div>
+                        <div>
+                            <p class="stat-label">Database</p>
+                            <p class="stat-value">MySQL</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="panel" id="employeeFormSection" aria-labelledby="formTitle">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">EMPLOYEE DETAILS</p>
+                            <h2 id="formTitle">Add an employee</h2>
+                            <p class="muted">Enter the employee's information below.</p>
+                        </div>
+                    </div>
+
+                    <form id="employeeForm">
+                        <input type="hidden" id="employeeId">
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="name">Full name</label>
+                                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="e.g. Alex Morgan" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email address</label>
+                                <input id="email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="phone">Phone number</label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="15" placeholder="Enter phone number" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="department">Department</label>
+                                <input id="department" name="department" type="text" maxlength="100" placeholder="e.g. Engineering" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="designation">Designation</label>
+                                <input id="designation" name="designation" type="text" maxlength="100" placeholder="e.g. Product Manager" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="salary">Monthly salary (₹)</label>
+                                <input id="salary" name="salary" type="number" min="0" step="0.01" placeholder="e.g. 45000" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="joining_date">Joining date</label>
+                                <input id="joining_date" name="joining_date" type="date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-footer">
+                            <p id="message" class="message" role="status" aria-live="polite"></p>
+                            <div class="form-actions">
+                                <button class="button button-secondary" type="button" id="cancelButton">Clear form</button>
+                                <button class="button button-primary" type="submit" id="submitButton">Add employee</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel" id="employees" aria-labelledby="directoryTitle">
+                    <div class="panel-heading directory-heading">
+                        <div>
+                            <p class="eyebrow">YOUR WORKFORCE</p>
+                            <h2 id="directoryTitle">Employee directory</h2>
+                            <p class="muted" id="directorySummary">Loading employee records…</p>
+                        </div>
+                        <button class="button button-secondary" type="button" id="refreshButton">Refresh</button>
+                    </div>
+
+                    <label class="search-field" for="searchInput">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="searchInput" type="search" placeholder="Search employees">
+                    </label>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Employee</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Phone</th>
+                                    <th scope="col">Department</th>
+                                    <th scope="col">Designation</th>
+                                    <th scope="col">Salary</th>
+                                    <th scope="col">Joining date</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employeeTable">
+                                <tr><td class="table-message" colspan="9">Loading employee records…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <footer class="page-footer">
+                    <span>Employee Management System</span>
+                    <span>Django REST Framework · MySQL</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
