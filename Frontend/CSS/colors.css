@@ -1,0 +1,78 @@
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Global Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: #0f172a;
+    color: white;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    color: #cbd5e1;
+}
+
+/* Main Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Heading Cards */
+.heading-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.07);
+    border-left: 5px solid #0284c7;
+    transition: 0.3s;
+}
+
+.heading-card:hover {
+    transform: translateX(6px);
+}
+
+.heading-card p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+/* Individual Heading Colors */
+h1 { color: #0284c7; }
+h2 { color: #7c3aed; }
+h3 { color: #059669; }
+h4 { color: #ea580c; }
+h5 { color: #db2777; }
+h6 { color: #475569; }
+
+/* Back Link */
+.back-link {
+    display: inline-block;
+    margin: 15px 0 30px;
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
