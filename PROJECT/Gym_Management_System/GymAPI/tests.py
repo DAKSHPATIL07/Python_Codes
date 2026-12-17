@@ -68,4 +68,6 @@ class DashboardTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Gym members")
+        self.assertContains(response, 'href="/static/CSS/style.')
+        self.assertContains(response, 'src="/static/JS/script.')
 

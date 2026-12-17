@@ -89,6 +89,16 @@ The dashboard and REST API use the same MySQL database configured in `.env`. Eac
 
 For local development, the member API is open without authentication. Add authentication and appropriate permissions before deploying this application publicly.
 
+## Deploy on Vercel
+
+Vercel detects this Django project from `manage.py`, serves the collected static files from `STATIC_ROOT`, and uses the deployment hostname automatically. Add these environment variables to the Vercel project before deploying:
+
+- `DJANGO_SECRET_KEY` - a private, randomly generated Django secret key
+- `DB_ENGINE`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, and `DB_PORT` - credentials for a MySQL database reachable from Vercel
+- `ALLOWED_HOSTS` - optional comma-separated hostnames for any custom domains
+
+`DEBUG` is disabled automatically on Vercel. The database must be hosted separately; the local MySQL server and local SQLite file are not available to a Vercel deployment.
+
 ## Tests
 
 ```powershell

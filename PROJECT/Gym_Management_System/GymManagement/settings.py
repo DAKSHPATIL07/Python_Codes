@@ -23,12 +23,25 @@ SECRET_KEY = os.getenv(
     "django-insecure-local-development-key"
 )
 
-DEBUG = True
+DEBUG = os.getenv(
+    "DJANGO_DEBUG",
+    "false" if os.getenv("VERCEL") else "true",
+).lower() in {"1", "true", "yes"}
 
 ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    if host.strip()
 ]
+
+for vercel_host_variable in (
+    "VERCEL_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+):
+    vercel_host = os.getenv(vercel_host_variable)
+    if vercel_host and vercel_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(vercel_host)
 
 
 # =========================================
@@ -190,7 +203,7 @@ USE_TZ = True
 # STATIC FILES
 # =========================================
 
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
