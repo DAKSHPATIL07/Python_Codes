@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Management</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #172033;
+            background: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        header {
+            padding: 1.25rem max(1.5rem, calc((100% - 1100px) / 2));
+            color: #fff;
+            background: #173b68;
+        }
+
+        header p {
+            margin: 0.35rem 0 0;
+            color: #d7e5f7;
+        }
+
+        main {
+            width: min(1100px, calc(100% - 2rem));
+            margin: 2rem auto;
+        }
+
+        .intro,
+        .panel {
+            padding: 1.5rem;
+            border: 1px solid #e0e7f0;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgb(23 59 104 / 6%);
+        }
+
+        .intro {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        .intro h2 {
+            margin-bottom: 0.4rem;
+        }
+
+        .intro p {
+            margin-bottom: 0;
+            color: #526179;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 0.7rem 1rem;
+            border: 1px solid #1e5da0;
+            border-radius: 7px;
+            color: #fff;
+            background: #1e5da0;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .button.secondary {
+            color: #1e5da0;
+            background: #fff;
+        }
+
+        .panel h2 {
+            margin-bottom: 0.35rem;
+        }
+
+        #status {
+            min-height: 1.5rem;
+            color: #526179;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #e8edf4;
+            white-space: nowrap;
+        }
+
+        th {
+            color: #526179;
+            font-size: 0.85rem;
+        }
+
+        td a {
+            color: #1e5da0;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin-top: 1rem;
+            }
+
+            .intro,
+            .panel {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Book Management System</h1>
+        <p>Manage your catalog through the books API.</p>
+    </header>
+
+    <main>
+        <section class="intro" aria-labelledby="welcome-heading">
+            <div>
+                <h2 id="welcome-heading">Your book catalog</h2>
+                <p>Browse books below, or use the API to add, edit, and remove records.</p>
+            </div>
+            <nav class="actions" aria-label="Book management links">
+                <a class="button" href="/api/books/">Open Books API</a>
+                <a class="button secondary" href="/admin/">Open Admin</a>
+            </nav>
+        </section>
+
+        <section class="panel" aria-labelledby="catalog-heading">
+            <h2 id="catalog-heading">Books</h2>
+            <p id="status" role="status">Loading books…</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Title</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">ISBN</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="book-list"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const status = document.getElementById("status");
+        const bookList = document.getElementById("book-list");
+        const columns = ["title", "author", "category", "isbn", "price", "quantity"];
+
+        fetch("/api/books/")
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error(`Books API returned HTTP ${response.status}`);
+                }
+                return response.json();
+            })
+            .then((books) => {
+                if (books.length === 0) {
+                    status.textContent = "No books have been added yet.";
+                    return;
+                }
+
+                books.forEach((book) => {
+                    const row = document.createElement("tr");
+                    columns.forEach((field) => {
+                        const cell = document.createElement("td");
+                        cell.textContent = book[field] ?? "";
+                        row.appendChild(cell);
+                    });
+                    bookList.appendChild(row);
+                });
+                status.textContent = `${books.length} book${books.length === 1 ? "" : "s"} found.`;
+            })
+            .catch((error) => {
+                status.textContent = `Could not load books. Open the Books API to see the error. (${error.message})`;
+            });
+    </script>
+</body>
+</html>
