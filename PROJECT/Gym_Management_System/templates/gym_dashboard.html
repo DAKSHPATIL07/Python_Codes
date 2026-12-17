@@ -1,0 +1,127 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gym Management Project</title>
+    <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+    <script src="{% static 'JS/script.js' %}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Gym<span>Flow</span></a>
+        <div class="topbar-note">Gym Management Project</div>
+    </header>
+
+    <main class="page">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">MEMBER ADMINISTRATION</p>
+                <h1>Gym members</h1>
+                <p class="subtitle">Manage memberships, trainers, and member details.</p>
+            </div>
+            <button class="button button-primary" id="add-member-button" type="button">
+                + Add member
+            </button>
+        </section>
+
+        <section class="stats" aria-label="Member summary">
+            <article class="stat-card">
+                <span class="stat-label">Total members</span>
+                <strong id="total-count">—</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Active</span>
+                <strong id="active-count">—</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Pending</span>
+                <strong id="pending-count">—</strong>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Expired</span>
+                <strong id="expired-count">—</strong>
+            </article>
+        </section>
+
+        <section class="panel member-panel">
+            <div class="toolbar">
+                <div>
+                    <h2>Member directory</h2>
+                    <p class="subtitle">Search and update your gym members.</p>
+                </div>
+                <label class="search-box">
+                    <span class="sr-only">Search members</span>
+                    <input id="member-search" type="search" placeholder="Search members...">
+                </label>
+            </div>
+            <p class="message" id="page-message" role="status"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Phone</th>
+                            <th>Membership</th>
+                            <th>Dates</th>
+                            <th>Monthly fee</th>
+                            <th>Trainer</th>
+                            <th>Status</th>
+                            <th><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="member-rows">
+                        <tr><td class="empty-state" colspan="8">Loading members...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="member-dialog">
+        <form id="member-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">MEMBER DETAILS</p>
+                    <h2 id="form-title">Add member</h2>
+                </div>
+                <button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="form-grid">
+                <label>Member name<input name="member_name" maxlength="150" required></label>
+                <label>Email<input name="email" type="email" maxlength="150" required></label>
+                <label>Phone<input name="phone" type="tel" maxlength="15" required></label>
+                <label>Gender
+                    <select name="gender" required>
+                        <option value="">Select gender</option>
+                        <option>Male</option><option>Female</option><option>Other</option>
+                    </select>
+                </label>
+                <label>Date of birth<input name="date_of_birth" type="date" required></label>
+                <label>Membership type
+                    <select name="membership_type" required>
+                        <option value="">Select membership</option>
+                        <option>Monthly</option><option>Quarterly</option>
+                        <option>Half-Yearly</option><option>Yearly</option>
+                    </select>
+                </label>
+                <label>Start date<input name="start_date" type="date" required></label>
+                <label>End date<input name="end_date" type="date" required></label>
+                <label>Monthly fee<input name="monthly_fee" type="number" min="0" step="0.01" required></label>
+                <label>Trainer name<input name="trainer_name" maxlength="150" required></label>
+                <label>Status
+                    <select name="status" required>
+                        <option>Active</option><option>Pending</option><option>Expired</option>
+                    </select>
+                </label>
+            </div>
+            <div class="dialog-actions">
+                <button class="button button-secondary" id="cancel-dialog" type="button">Cancel</button>
+                <button class="button button-primary" id="save-member" type="submit">Save member</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
