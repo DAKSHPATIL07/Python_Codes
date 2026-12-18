@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe Management | Create Order</title>
+    <link rel="stylesheet" href="{% static 'CSS/cafe_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/add_order.css' %}">
+    <script src="{% static 'JavaScript/add_order.js' %}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Cafe<span>Management</span></a>
+        <nav aria-label="Main navigation"><a href="/">Dashboard</a><a href="/menu/">Menu</a><a href="/orders/">Orders</a></nav>
+    </header>
+    <main class="page">
+        <section class="page-heading">
+            <div><p class="eyebrow">CAFE OPERATIONS</p><h1>Create an order</h1><p class="muted">Choose available items and quantities.</p></div>
+            <a class="button secondary" href="/orders/">Back to orders</a>
+        </section>
+        <p id="order-message" class="message" role="alert"></p>
+        <form id="order-form">
+            <section class="panel order-details">
+                <label>Customer name<input name="customer_name" maxlength="100" required></label>
+                <label>Notes (optional)<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+            </section>
+            <section class="panel">
+                <div class="section-heading"><div><h2>Choose menu items</h2><p class="muted">Select quantities; prices are saved with the order.</p></div></div>
+                <div id="order-menu" class="order-menu"><p class="empty">Loading available items…</p></div>
+            </section>
+            <section class="order-submit">
+                <strong>Order total: <span id="order-total">₹0.00</span></strong>
+                <button id="submit-order" class="button primary" type="submit">Place order</button>
+            </section>
+        </form>
+    </main>
+</body>
+</html>

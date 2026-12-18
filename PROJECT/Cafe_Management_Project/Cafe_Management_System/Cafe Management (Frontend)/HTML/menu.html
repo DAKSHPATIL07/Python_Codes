@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe Management | Menu</title>
+    <link rel="stylesheet" href="{% static 'CSS/cafe_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/menu.css' %}">
+    <script src="{% static 'JavaScript/menu.js' %}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Cafe<span>Management</span></a>
+        <nav aria-label="Main navigation"><a href="/">Dashboard</a><a class="active" href="/menu/">Menu</a><a href="/orders/">Orders</a></nav>
+    </header>
+    <main class="page">
+        <section class="page-heading">
+            <div><p class="eyebrow">CAFE CATALOG</p><h1>Menu</h1><p class="muted">Manage categories, prices, and item availability.</p></div>
+        </section>
+        <p id="menu-message" class="message" role="status"></p>
+        <section class="panel">
+            <h2>Add a category</h2>
+            <form id="category-form" class="inline-form">
+                <label class="sr-only" for="category-name">Category name</label>
+                <input id="category-name" name="name" maxlength="100" placeholder="e.g. Coffee" required>
+                <button class="button primary" type="submit">Add category</button>
+            </form>
+            <ul id="category-list" class="category-list"></ul>
+        </section>
+        <section class="panel">
+            <h2>Add a menu item</h2>
+            <form id="menu-form" class="menu-form">
+                <label>Item name<input name="name" maxlength="100" required></label>
+                <label>Category<select name="category" id="menu-category" required><option value="">Choose category</option></select></label>
+                <label>Price (₹)<input name="price" type="number" min="0.01" step="0.01" required></label>
+                <label>Description<input name="description" maxlength="500"></label>
+                <button class="button primary" type="submit">Add item</button>
+            </form>
+        </section>
+        <section class="panel">
+            <div class="section-heading"><div><h2>Menu items</h2><p class="muted">Toggle availability as items sell out.</p></div></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Availability</th><th></th></tr></thead>
+                    <tbody id="menu-rows"><tr><td class="empty" colspan="5">Loading menu…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

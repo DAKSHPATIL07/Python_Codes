@@ -1,0 +1,8 @@
+.filter-label { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: .85rem; }
+.filter-label select, .status-select { min-width: 130px; }
+.order-lines { margin: 0; padding-left: 18px; color: var(--muted); font-size: .82rem; }
+.order-lines li + li { margin-top: 4px; }
+@media (max-width: 600px) {
+    .section-heading { align-items: flex-start; flex-direction: column; }
+    .filter-label { width: 100%; justify-content: space-between; }
+}

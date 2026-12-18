@@ -1,0 +1,15 @@
+.order-details { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
+.order-menu { display: grid; gap: 10px; }
+.menu-choice { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+.menu-choice-name { font-weight: 700; }
+.menu-choice-price { color: var(--muted); font-size: .88rem; }
+.menu-choice input[type="number"] { width: 82px; }
+.order-submit { display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 8px 0; }
+.order-submit strong { font-size: 1.08rem; }
+@media (max-width: 620px) {
+    .order-details { grid-template-columns: 1fr; }
+    .menu-choice { grid-template-columns: 1fr auto; }
+    .menu-choice-price { grid-column: 1; }
+    .menu-choice input[type="number"] { grid-column: 2; grid-row: 1 / span 2; }
+    .order-submit { align-items: stretch; flex-direction: column; }
+}

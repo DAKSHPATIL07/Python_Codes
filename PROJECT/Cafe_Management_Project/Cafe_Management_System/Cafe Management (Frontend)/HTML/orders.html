@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe Management | Orders</title>
+    <link rel="stylesheet" href="{% static 'CSS/cafe_dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'CSS/orders.css' %}">
+    <script src="{% static 'JavaScript/orders.js' %}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Cafe<span>Management</span></a>
+        <nav aria-label="Main navigation"><a href="/">Dashboard</a><a href="/menu/">Menu</a><a class="active" href="/orders/">Orders</a></nav>
+    </header>
+    <main class="page">
+        <section class="page-heading">
+            <div><p class="eyebrow">CAFE OPERATIONS</p><h1>Orders</h1><p class="muted">Track each order and update its preparation status.</p></div>
+            <a class="button primary" href="/orders/add/">+ Create order</a>
+        </section>
+        <p id="orders-message" class="message" role="status"></p>
+        <section class="panel">
+            <div class="section-heading">
+                <div><h2>Order queue</h2><p class="muted">New orders appear at the top.</p></div>
+                <label class="filter-label">Filter status
+                    <select id="status-filter">
+                        <option value="">All orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </label>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Placed</th><th>Status</th></tr></thead>
+                    <tbody id="orders-rows"><tr><td class="empty" colspan="6">Loading orders…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

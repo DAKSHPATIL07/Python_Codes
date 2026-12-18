@@ -1,0 +1,50 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe Management | Dashboard</title>
+    <link rel="stylesheet" href="{% static 'CSS/cafe_dashboard.css' %}">
+    <script src="{% static 'JavaScript/cafe_dashboard.js' %}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">Cafe<span>Management</span></a>
+        <nav aria-label="Main navigation">
+            <a class="active" href="/">Dashboard</a>
+            <a href="/menu/">Menu</a>
+            <a href="/orders/">Orders</a>
+        </nav>
+    </header>
+    <main class="page">
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">CAFE OPERATIONS</p>
+                <h1>Dashboard</h1>
+                <p class="muted">A quick view of your cafe today.</p>
+            </div>
+            <a class="button primary" href="/orders/add/">+ Create order</a>
+        </section>
+        <p class="message" id="dashboard-message" role="status"></p>
+        <section class="stats" aria-label="Cafe summary">
+            <article class="card"><span class="muted">Menu items</span><strong id="menu-count">—</strong></article>
+            <article class="card"><span class="muted">Available items</span><strong id="available-count">—</strong></article>
+            <article class="card"><span class="muted">Orders today</span><strong id="orders-today">—</strong></article>
+            <article class="card"><span class="muted">Open orders</span><strong id="open-orders">—</strong></article>
+        </section>
+        <section class="panel">
+            <div class="section-heading">
+                <div><h2>Recent orders</h2><p class="muted">Latest activity from the order queue.</p></div>
+                <a class="text-link" href="/orders/">View all</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th>Status</th><th>Total</th></tr></thead>
+                    <tbody id="recent-orders"><tr><td class="empty" colspan="5">Loading orders…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
